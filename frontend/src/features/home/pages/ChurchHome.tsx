@@ -1,8 +1,6 @@
 import { useNavigate } from 'react-router';
 import { Book, Cross, Heart, Clock, Users, Church, Sparkles } from 'lucide-react';
-import { AuthModalControl } from '../../../shared/components/AuthModalControl';
 import { PrayerMusicPlayer } from '../../../shared/components/PrayerMusicPlayer';
-import { SiteSettingsControl } from '../../../shared/components/SiteSettingsControl';
 
 const actionButtonBase =
   'flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68] sm:w-auto';
@@ -69,7 +67,7 @@ export function ChurchHome() {
         src="/images/rosarium-church.jpg"
         alt=""
         aria-hidden="true"
-        className="fixed inset-0 z-[-2] h-full w-full object-cover object-center"
+        className="site-background-image fixed inset-0 z-[-2] h-full w-full object-cover object-center"
       />
       <div className="fixed inset-0 z-[-1] bg-[rgba(34,18,11,.32)]" aria-hidden="true" />
       {/* Identidade da página */}
@@ -81,10 +79,6 @@ export function ChurchHome() {
               Rosarium
             </h1>
           </div>
-          <div className="flex items-center gap-2">
-            <AuthModalControl />
-            <SiteSettingsControl />
-          </div>
         </div>
       </header>
 
@@ -92,10 +86,10 @@ export function ChurchHome() {
         <img
           src="/images/rosarium-church.jpg"
           alt="Interior de uma igreja com vitrais e altar"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          className="site-background-image absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(30,15,9,.7)_0%,rgba(30,15,9,.28)_38%,transparent_72%)]" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(30,15,9,.76)_0%,transparent_58%)]" />
+        <div className="site-background-image absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(30,15,9,.7)_0%,rgba(30,15,9,.28)_38%,transparent_72%)]" />
+        <div className="site-background-image absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(30,15,9,.76)_0%,transparent_58%)]" />
         <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-24 sm:px-6 md:pb-16">
           <div className="max-w-[30rem] text-white">
             <h2 className="font-liturgical text-4xl leading-[.98] text-white sm:text-5xl md:text-6xl">
