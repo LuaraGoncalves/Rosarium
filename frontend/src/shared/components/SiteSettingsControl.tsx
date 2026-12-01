@@ -1,9 +1,19 @@
-import { Settings, X } from 'lucide-react';
+import { Accessibility, Settings, X } from 'lucide-react';
 import { useState } from 'react';
-import { ThemeToggle } from './ThemeToggle';
+import { useTheme } from '../../app/providers/ThemeProvider';
 
 export function SiteSettingsControl() {
   const [isOpen, setIsOpen] = useState(false);
+  const {
+    theme,
+    setTheme,
+    contrast,
+    setContrast,
+    fontScale,
+    setFontScale,
+    reduceMotion,
+    setReduceMotion,
+  } = useTheme();
 
   return (
     <div className="relative">
@@ -26,17 +36,91 @@ export function SiteSettingsControl() {
             <p className="mt-1 font-serif text-lg text-white">Configurações</p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
+          <div className="space-y-4 text-sm">
             <div>
-              <p className="text-sm font-semibold text-white">Tema</p>
-              <p className="text-xs leading-relaxed text-white/60">
-                Alterne entre claro e contemplativo.
+              <p className="mb-2 font-semibold text-white">Tema</p>
+              <div className="grid grid-cols-2 gap-2">
+                {(['brown', 'light'] as const).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setTheme(option)}
+                    className={`rounded-md border px-2 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68] ${theme === option ? 'border-[#e5bd68] bg-[#c99b43]/25 text-[#f0cf83]' : 'border-white/20 text-white/70 hover:border-white/50'}`}
+                  >
+                    {option === 'brown' ? 'Contemplativo' : 'Claro'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2 flex items-center gap-2 font-semibold text-white">
+                <Accessibility className="h-4 w-4 text-[#e5bd68]" aria-hidden="true" />
+                Acessibilidade
               </p>
+              <div className="space-y-2">
+                <PreferenceSelect
+                  label="Contraste"
+                  value={contrast}
+                  options={[
+                    ['normal', 'Normal'],
+                    ['high', 'Alto contraste'],
+                  ]}
+                  onChange={setContrast}
+                />
+                <PreferenceSelect
+                  label="Tamanho do texto"
+                  value={fontScale}
+                  options={[
+                    ['normal', 'Normal'],
+                    ['large', 'Grande'],
+                    ['x-large', 'Muito grande'],
+                  ]}
+                  onChange={setFontScale}
+                />
+              </div>
+              <label className="mt-3 flex cursor-pointer items-center justify-between gap-3 text-xs text-white/80">
+                <span>Reduzir animações</span>
+                <input
+                  type="checkbox"
+                  checked={reduceMotion}
+                  onChange={(event) => setReduceMotion(event.target.checked)}
+                  className="h-4 w-4 accent-[#e5bd68]"
+                />
+              </label>
             </div>
           </div>
         </div>
       )}
     </div>
+  );
+}
+
+function PreferenceSelect<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly [T, string][];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <label className="flex items-center justify-between gap-3 text-xs text-white/80">
+      <span>{label}</span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value as T)}
+        className="rounded border border-white/20 bg-[#24140d] px-2 py-1 text-xs text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68]"
+      >
+        {options.map(([optionValue, optionLabel]) => (
+          <option key={optionValue} value={optionValue}>
+            {optionLabel}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

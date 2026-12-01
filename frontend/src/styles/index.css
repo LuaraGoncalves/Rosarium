@@ -25,3 +25,42 @@
     animation: none;
   }
 }
+
+.accessibility-reduced-motion *,
+.accessibility-reduced-motion *::before,
+.accessibility-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.001ms !important;
+}
+
+.accessibility-large-text {
+  --font-size: 18px;
+}
+
+.accessibility-extra-large-text {
+  --font-size: 20px;
+}
+
+.accessibility-high-contrast {
+  --church-bg-primary: #000;
+  --church-bg-secondary: #111;
+  --church-bg-tertiary: #1d1d1d;
+  --church-bg-darker: #000;
+  --church-text-primary: #fff;
+  --church-text-secondary: #fff;
+  --church-text-muted: #eee;
+  --church-accent: #ffe066;
+  --church-accent-hover: #fff3a3;
+  --church-border: #fff;
+  --church-border-hover: #ffe066;
+}
+
+.accessibility-high-contrast .site-background-image {
+  display: none;
+}
+
+.accessibility-high-contrast .site-background-image + * {
+  background-color: #000;
+}
