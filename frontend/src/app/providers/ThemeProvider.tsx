@@ -59,8 +59,8 @@ export function ThemeProvider({
     localStorage.setItem(storageKey, defaultTheme);
     return defaultTheme;
   });
-  const [contrast, setContrast] = useState<ContrastMode>(
-    () => (localStorage.getItem('rosarium-contrast') === 'high' ? 'high' : 'normal')
+  const [contrast, setContrast] = useState<ContrastMode>(() =>
+    localStorage.getItem('rosarium-contrast') === 'high' ? 'high' : 'normal'
   );
   const [fontScale, setFontScale] = useState<FontScale>(() => {
     const stored = localStorage.getItem('rosarium-font-scale');

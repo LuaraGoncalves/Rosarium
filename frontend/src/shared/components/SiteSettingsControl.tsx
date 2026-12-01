@@ -4,7 +4,16 @@ import { useTheme } from '../../app/providers/ThemeProvider';
 
 export function SiteSettingsControl() {
   const [isOpen, setIsOpen] = useState(false);
-  const { theme, setTheme, contrast, setContrast, fontScale, setFontScale, reduceMotion, setReduceMotion } = useTheme();
+  const {
+    theme,
+    setTheme,
+    contrast,
+    setContrast,
+    fontScale,
+    setFontScale,
+    reduceMotion,
+    setReduceMotion,
+  } = useTheme();
 
   return (
     <div className="relative">
@@ -53,13 +62,20 @@ export function SiteSettingsControl() {
                 <PreferenceSelect
                   label="Contraste"
                   value={contrast}
-                  options={[['normal', 'Normal'], ['high', 'Alto contraste']]}
+                  options={[
+                    ['normal', 'Normal'],
+                    ['high', 'Alto contraste'],
+                  ]}
                   onChange={setContrast}
                 />
                 <PreferenceSelect
                   label="Tamanho do texto"
                   value={fontScale}
-                  options={[['normal', 'Normal'], ['large', 'Grande'], ['x-large', 'Muito grande']]}
+                  options={[
+                    ['normal', 'Normal'],
+                    ['large', 'Grande'],
+                    ['x-large', 'Muito grande'],
+                  ]}
                   onChange={setFontScale}
                 />
               </div>
