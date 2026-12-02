@@ -1,68 +1,62 @@
-import { useNavigate } from 'react-router';
-import { Book, Cross, Heart, Clock, Users, Church, Sparkles } from 'lucide-react';
+import { Link } from 'react-router';
+import { Book, Cross, Heart, Clock, Users, Church, Sparkles, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { PrayerMusicPlayer } from '../../../shared/components/PrayerMusicPlayer';
+import { useLiturgia } from '../../liturgia/hooks/useLiturgia';
+import { useSanto } from '../../santos/hooks/useSanto';
 
-const actionButtonBase =
-  'flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68] sm:w-auto';
+
+const prayerPaths = [
+  { title: 'Santo Rosário', path: '/rosario', description: 'Medite os mistérios com Maria.', icon: Cross, image: 'https://images.unsplash.com/photo-1624147210060-4c159a6c70d9?w=240&fit=crop&auto=format' },
+  { title: 'Liturgia Diária', path: '/liturgia/hoje', description: 'Leia o Evangelho de hoje.', icon: Book, image: '/images/rosarium-church.jpg' },
+  { title: 'Novenas', path: '/novenas', description: 'Reze por uma intenção durante nove dias.', icon: Heart, image: 'https://images.unsplash.com/photo-1559536454-5a69386e8075?w=240&fit=crop&auto=format' },
+];
+
+const resources = [
+  { title: 'Orações', description: 'Orações tradicionais da Igreja', path: '/oracoes', icon: Book },
+  { title: 'Breviário', description: 'Liturgia das Horas', path: '/breviario', icon: Clock },
+  { title: 'Calendário e festas litúrgicas', description: 'Tempos e solenidades do ano', path: '/liturgia', icon: Church },
+  { title: 'Santos', description: 'Vidas que inspiram a fé', path: '/santos', icon: Users },
+  { title: 'Curiosidades', description: 'Histórias e tradições católicas', path: '/curiosidades', icon: Sparkles },
+];
+
+const weekdayMystery = [
+  'Mistérios Gloriosos',
+  'Mistérios Gozosos',
+  'Mistérios Dolorosos',
+  'Mistérios Gloriosos',
+  'Mistérios Luminosos',
+  'Mistérios Dolorosos',
+  'Mistérios Gozosos',
+];
+
+function formatToday(date: Date) {
+  const text = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(date);
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function DaySkeleton() {
+  return (
+    <span className="mt-3 block space-y-2" aria-hidden="true">
+      <span className="rosarium-skeleton h-6 w-11/12" />
+      <span className="rosarium-skeleton h-6 w-2/3" />
+    </span>
+  );
+}
 
 export function ChurchHome() {
-  const navigate = useNavigate();
-  const mainSections = [
-    {
-      title: 'Santo Rosário',
-      description: 'Medite nos mistérios da vida de Jesus e Maria',
-      icon: Cross,
-      path: '/rosario',
-      image:
-        'https://images.unsplash.com/photo-1624147210060-4c159a6c70d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyb3NhcnklMjBiZWFkcyUyMHByYXllcnxlbnwxfHx8fDE3NzMzMDQ3NTR8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
-    {
-      title: 'Novenas',
-      description: 'Nove dias de oração e devoção',
-      icon: Heart,
-      path: '/novenas',
-      image:
-        'https://images.unsplash.com/photo-1559536454-5a69386e8075?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaHVyY2glMjBpbnRlcmlvciUyMGNhbmRsZXN8ZW58MXx8fHwxNzczNDA5ODYyfDA&ixlib=rb-4.1.0&q=80&w=1080',
-    },
-    {
-      title: 'Orações',
-      description: 'Coleção de orações para cada momento',
-      icon: Book,
-      path: '/oracoes',
-      image:
-        'https://images.unsplash.com/photo-1616428882609-7443facdbe81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiaWJsZSUyMG9wZW4lMjBib29rJTIwY2h1cmNofGVufDF8fHx8MTc3MzQwOTg2Mnww&ixlib=rb-4.1.0&q=80&w=1080',
-    },
-  ];
-
-  const secondarySections = [
-    {
-      title: 'Breviário',
-      description: 'Liturgia das Horas Diária',
-      icon: Clock,
-      path: '/breviario',
-    },
-    {
-      title: 'Liturgia Diária',
-      description: 'Leituras e Evangelho do dia',
-      icon: Church,
-      path: '/liturgia',
-    },
-    {
-      title: 'Santos',
-      description: 'História e vida dos santos',
-      icon: Users,
-      path: '/santos',
-    },
-    {
-      title: 'Curiosidades',
-      description: 'Histórias e símbolos da fé católica',
-      icon: Sparkles,
-      path: '/curiosidades',
-    },
-  ];
+  const today = new Date();
+  const { data: liturgia, loading: liturgiaLoading, error: liturgiaError } = useLiturgia();
+  const { santo: santoDoDia, loading: santoLoading, error: santoError } = useSanto('hoje');
+  const refrao = liturgia?.salmo?.refrao?.trim();
+  const nomeSanto = santoDoDia?.nome?.trim();
+  const misterioDoDia = weekdayMystery[today.getDay()];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-transparent text-church-text font-sans">
+    <div className="rosarium-home relative min-h-screen overflow-hidden bg-transparent text-church-text font-sans">
       <img
         src="/images/rosarium-church.jpg"
         alt=""
@@ -70,180 +64,222 @@ export function ChurchHome() {
         className="site-background-image fixed inset-0 z-[-2] h-full w-full object-cover object-center"
       />
       <div className="fixed inset-0 z-[-1] bg-[rgba(34,18,11,.32)]" aria-hidden="true" />
+
       {/* Identidade da página */}
-      <header className="absolute inset-x-0 top-0 z-50 bg-transparent transition-all">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 md:py-5">
-          <div className="flex cursor-pointer items-center gap-3 text-[#f0cf83] transition-colors hover:text-white">
-            <Cross className="h-7 w-7 stroke-[1.5] drop-shadow-md" />
-            <h1 className="font-liturgical text-2xl font-semibold tracking-wide text-white drop-shadow-md md:text-3xl">
+      <header className="absolute inset-x-0 top-0 z-50 bg-transparent">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 pr-44 sm:px-6 md:py-5">
+          <Link
+            to="/"
+            className="flex items-center gap-1 rounded-md text-[color:var(--home-gold)] transition-colors hover:text-white"
+            aria-label="Rosarium, página inicial"
+          >
+            <Cross className="h-[18px] w-[18px] stroke-[1.5] drop-shadow-md" aria-hidden="true" />
+            <span className="font-liturgical text-sm font-semibold tracking-wide text-white drop-shadow-md md:text-base">
               Rosarium
-            </h1>
-          </div>
+            </span>
+          </Link>
         </div>
       </header>
 
-      <section className="relative isolate flex min-h-[clamp(26rem,58vh,40rem)] items-end overflow-hidden bg-[#2d180f]/20">
-        <img
-          src="/images/rosarium-church.jpg"
-          alt="Interior de uma igreja com vitrais e altar"
-          className="site-background-image absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        />
-        <div className="site-background-image absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(30,15,9,.7)_0%,rgba(30,15,9,.28)_38%,transparent_72%)]" />
-        <div className="site-background-image absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(30,15,9,.76)_0%,transparent_58%)]" />
-        <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-24 sm:px-6 md:pb-16">
-          <div className="max-w-[30rem] text-white">
-            <h2 className="font-liturgical text-4xl leading-[.98] text-white sm:text-5xl md:text-6xl">
-              Rosarium
-            </h2>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="start-heading"
-        className="relative border-t border-white/15 bg-[rgba(30,15,9,.86)] py-10 text-white sm:py-14"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
-            <div className="max-w-2xl">
-              <h3
-                id="start-heading"
-                className="mb-3 font-liturgical text-2xl text-white md:text-3xl"
-              >
-                Comece por aqui
-              </h3>
-              <p className="max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-                Reze o terço, acompanhe a liturgia e encontre palavras para o seu momento de oração.
+      <main>
+        <section className="relative isolate flex min-h-[clamp(30rem,66vh,44rem)] items-end overflow-hidden bg-[#2d180f]/20">
+          <img
+            src="/images/rosarium-church.jpg"
+            alt="Interior de uma igreja com vitrais e altar"
+            className="site-background-image absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
+          <div className="site-background-image absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(30,15,9,.78)_0%,rgba(30,15,9,.32)_42%,transparent_75%)]" />
+          <div className="site-background-image absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(30,15,9,.82)_0%,transparent_60%)]" />
+          <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-6 md:pb-20">
+            <div className="max-w-xl animate-in fade-in slide-in-from-bottom-3 text-white duration-1000">
+              <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--home-gold)]">
+                <span className="h-px w-8 bg-current" aria-hidden="true" />
+                {formatToday(today)}
               </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-              <button
-                onClick={() => navigate('/rosario')}
-                className={`${actionButtonBase} bg-[#c99b43] text-[#24150e] hover:bg-[#e2bd6d]`}
-              >
-                <Cross className="h-4 w-4" />
-                Começar o Rosário
-              </button>
-              <button
-                onClick={() => navigate('/santos/9999')}
-                className={`${actionButtonBase} border border-white/45 bg-black/15 text-white backdrop-blur-sm hover:border-white/70 hover:bg-black/30`}
-              >
-                <Users className="h-4 w-4" />
-                Ver o Santo do Dia
-              </button>
-            </div>
-          </div>
-          <div className="mt-8 flex items-center gap-4 border-t border-white/15 pt-6">
-            <PrayerMusicPlayer />
-            <div>
-              <p className="mb-1 text-sm font-semibold text-[#f0cf83]">Som para oração</p>
-              <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
-                Toque uma música contemplativa enquanto você reza ou permanece em silêncio.
+              <h1 className="font-liturgical text-5xl leading-[.95] text-white drop-shadow-lg sm:text-6xl md:text-7xl">
+                Rosarium
+              </h1>
+              <p className="mt-5 max-w-md font-serif text-xl italic leading-snug text-white/90 sm:text-2xl">
+                Um lugar de silêncio para rezar, meditar e caminhar com a Igreja a cada dia.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="explore-heading"
-        className="relative border-t border-white/20 bg-[rgba(16,8,5,.9)] py-12 text-white sm:py-16"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 max-w-2xl text-white">
-            <h3 id="explore-heading" className="font-liturgical text-2xl text-white md:text-3xl">
-              Explore o Rosarium
-            </h3>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/70">
-              Escolha um caminho para continuar sua oração, acompanhar a Igreja ou conhecer melhor a
-              fé.
-            </p>
-          </div>
-          <div className="space-y-10">
-            {[
-              {
-                title: 'Quero rezar',
-                description: 'Encontre uma oração guiada para permanecer em presença.',
-                items: mainSections.slice(0, 3),
-              },
-              {
-                title: 'Quero acompanhar a liturgia',
-                description: 'Veja as leituras e a oração das horas para viver o dia com a Igreja.',
-                items: secondarySections.slice(0, 2),
-              },
-              {
-                title: 'Quero conhecer a fé',
-                description:
-                  'Descubra vidas, símbolos e histórias que atravessam a tradição católica.',
-                items: secondarySections.slice(2),
-              },
-            ].map((group) => (
-              <div
-                key={group.title}
-                className="border-t border-white/15 pt-8 first:border-t-0 first:pt-0"
-              >
-                <div className="mb-4 flex flex-col gap-1 text-white sm:flex-row sm:items-baseline sm:gap-4">
-                  <h4 className="font-liturgical text-xl">{group.title}</h4>
-                  <p className="text-sm text-white/70">{group.description}</p>
-                </div>
-                <div
-                  className={`grid gap-x-8 gap-y-2 ${group.items.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  to="/rosario"
+                  className="home-cta group inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold"
                 >
-                  {group.items.map((section) => {
-                    const Icon = section.icon;
-                    return (
-                      <button
-                        key={section.path}
-                        type="button"
-                        onClick={() => navigate(section.path)}
-                        className="group flex min-h-20 items-center gap-4 border-t border-white/15 py-4 text-left text-white transition-colors hover:border-[#e5bd68]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68] focus-visible:ring-offset-2 focus-visible:ring-offset-[#24140d]"
-                      >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#c99b43]/20 text-[#e5bd68] transition-colors group-hover:bg-[#c99b43]/30">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <span>
-                          <span className="block font-liturgical text-base group-hover:text-[#f0cf83]">
-                            {section.title}
-                          </span>
-                          <span className="mt-1 block text-sm leading-relaxed text-white/70">
-                            {section.description}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                  Rezar o terço de hoje
+                  <ArrowUpRight className="home-arrow size-4" aria-hidden="true" />
+                </Link>
+                <p className="text-sm text-white/75">
+                  Hoje rezamos os <span className="font-semibold text-white">{misterioDoDia}</span>
+                </p>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer Minimalista e Elegante */}
-      <div className="relative overflow-hidden bg-transparent py-12 sm:py-16">
-        <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#c99b43]/15 text-[#e5bd68]">
-            <Cross className="h-5 w-5 opacity-80" />
+        <nav aria-label="Caminhos de oração" className="relative mx-auto -mt-8 grid max-w-6xl gap-3 px-4 sm:grid-cols-3 sm:px-6">
+          {prayerPaths.map(({ title, path, description, image, icon: Icon }) => (
+            <Link key={path} to={path} className="prayer-path group flex items-center gap-4 rounded-xl p-4 sm:flex-col sm:gap-3 sm:px-5 sm:py-7 sm:text-center">
+              <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border border-current ring-4 ring-[color:var(--home-gold)]/30 sm:size-20">
+                <Icon aria-hidden="true" className="size-6" />
+                <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" onError={(event) => { event.currentTarget.hidden = true; }} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-liturgical text-lg font-semibold">{title}</span>
+                <span className="mt-1 block text-sm opacity-85">{description}</span>
+              </span>
+            </Link>
+          ))}
+        </nav>
+
+        <section
+          aria-labelledby="today-heading"
+          className="relative mt-8 bg-black/85 py-10 text-white sm:py-14"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="grid size-9 place-items-center rounded-full border border-[color:var(--home-gold)]/40 text-[color:var(--home-gold)]">
+                <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <h2 id="today-heading" className="font-liturgical text-2xl text-white md:text-3xl">
+                Hoje no Rosarium
+              </h2>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <Link
+                to="/liturgia/hoje"
+                aria-busy={liturgiaLoading}
+                className="home-day group flex flex-col animate-in fade-in slide-in-from-bottom-2 rounded-xl p-5 text-left duration-700 sm:p-6"
+              >
+                <span className="flex items-start justify-between gap-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--home-gold)]">
+                    Liturgia diária
+                  </span>
+                  <ArrowUpRight className="home-arrow h-5 w-5 shrink-0 text-[color:var(--home-gold)]" aria-hidden="true" />
+                </span>
+                {liturgiaLoading ? (
+                  <>
+                    <span className="sr-only">Carregando a liturgia…</span>
+                    <DaySkeleton />
+                  </>
+                ) : (
+                  <span className="mt-2 block font-serif text-2xl italic leading-relaxed text-current">
+                    {liturgiaError || !refrao ? 'O refrão do salmo está indisponível no momento.' : `“${refrao}”`}
+                  </span>
+                )}
+                {!liturgiaLoading && !liturgiaError && refrao && (
+                  <span className="mt-2 block text-sm leading-relaxed opacity-80">
+                    Refrão do salmo{liturgia?.salmo?.referencia ? ` · ${liturgia.salmo.referencia}` : ''}
+                  </span>
+                )}
+                <span className="mt-auto pt-4 text-sm font-semibold text-[color:var(--home-gold)] group-hover:underline">
+                  Ler a liturgia completa
+                </span>
+              </Link>
+
+              <Link
+                to="/santos/hoje"
+                aria-busy={santoLoading}
+                className="home-day group flex flex-col animate-in fade-in slide-in-from-bottom-2 rounded-xl p-5 text-left duration-700 sm:p-6"
+              >
+                <span className="flex items-start justify-between gap-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--home-gold)]">
+                    Santo do dia
+                  </span>
+                  <ArrowUpRight className="home-arrow h-5 w-5 shrink-0 text-[color:var(--home-gold)]" aria-hidden="true" />
+                </span>
+                {santoLoading ? (
+                  <>
+                    <span className="sr-only">Carregando o santo…</span>
+                    <DaySkeleton />
+                  </>
+                ) : (
+                  <span className="mt-2 block font-liturgical text-xl text-current">
+                    {santoError || !nomeSanto ? 'O santo do dia está indisponível no momento.' : nomeSanto}
+                  </span>
+                )}
+                {!santoLoading && !santoError && nomeSanto && santoDoDia?.diaFesta && (
+                  <span className="mt-2 block text-sm leading-relaxed opacity-80">
+                    {santoDoDia.diaFesta}
+                  </span>
+                )}
+                <span className="mt-auto pt-4 text-sm font-semibold text-[color:var(--home-gold)] group-hover:underline">
+                  Conhecer sua história
+                </span>
+              </Link>
+            </div>
+
+            <div aria-label="Som para oração" role="region" className="home-sound mt-4 flex items-center gap-4 rounded-xl px-5 py-4">
+              <PrayerMusicPlayer />
+              <div>
+                <p className="mb-0.5 text-base font-semibold text-current">Som para oração</p>
+                <p className="max-w-xl text-sm leading-relaxed text-current opacity-85 sm:text-base">
+                  Toque uma música contemplativa enquanto você reza ou permanece em silêncio.
+                </p>
+              </div>
+            </div>
           </div>
-          <h2 className="mb-5 font-serif text-2xl italic leading-snug text-[#f0cf83] md:text-3xl">
-            {'"A oração é a elevação da alma a Deus ou o pedido a Deus dos bens convenientes."'}
-          </h2>
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-white/60">
-            — Santa Teresinha do Menino Jesus
-          </p>
-        </div>
-      </div>
+        </section>
 
-      <footer className="relative bg-[#24140d]/80 py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center gap-4 relative z-10">
-          <div className="flex items-center gap-2 opacity-60 text-church-accent-hover">
-            <Cross className="w-4 h-4 stroke-[1.5]" />
+        <section
+          aria-labelledby="explore-heading"
+          className="home-explore relative py-14 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-8 max-w-2xl">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] opacity-70">
+                Para aprofundar
+              </p>
+              <h2 id="explore-heading" className="font-liturgical text-2xl text-current md:text-3xl">
+                Explore o Rosarium
+              </h2>
+            </div>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
+              {resources.map(({ title, description, path, icon: Icon }) => (
+                <li key={path}>
+                  <Link
+                    to={path}
+                    className="home-resource group flex items-center gap-4 border-t py-4"
+                  >
+                    <span className="home-resource-icon grid size-10 shrink-0 place-items-center rounded-full">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="grow">
+                      <span className="block font-liturgical">{title}</span>
+                      <span className="block text-sm opacity-70">{description}</span>
+                    </span>
+                    <ArrowUpRight className="home-arrow size-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="text-sm font-serif italic text-church-text-secondary">
-            {'"Orai sem cessar"'}
-          </p>
+        </section>
 
-          <p className="text-xs text-church-text-muted">© {new Date().getFullYear()} ROSARIUM</p>
+        <section aria-label="Citação" className="relative overflow-hidden bg-[rgba(20,10,6,.45)] py-16 sm:py-24">
+          <figure className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
+            <div className="rosarium-ornament mx-auto mb-6 max-w-xs" aria-hidden="true">
+              <Cross className="h-5 w-5 opacity-90" />
+            </div>
+            <blockquote className="font-serif text-2xl italic leading-snug text-[color:var(--home-gold)] drop-shadow-md md:text-3xl">
+              “A oração é a elevação da alma a Deus ou o pedido a Deus dos bens convenientes.”
+            </blockquote>
+            <figcaption className="mt-5 text-sm font-medium uppercase tracking-[0.2em] text-white/75">
+              — Santa Teresinha do Menino Jesus
+            </figcaption>
+          </figure>
+        </section>
+      </main>
+
+      <footer className="relative bg-black/85 py-10">
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center justify-center gap-3 px-4 sm:px-6">
+          <div className="rosarium-ornament w-40 text-[color:var(--home-gold)]" aria-hidden="true">
+            <Cross className="h-4 w-4 stroke-[1.5]" />
+          </div>
+          <p className="font-serif text-base italic text-white/85">“Orai sem cessar”</p>
+          <p className="text-xs tracking-[0.18em] text-white/60">© {today.getFullYear()} ROSARIUM</p>
         </div>
       </footer>
     </div>

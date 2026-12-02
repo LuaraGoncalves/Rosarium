@@ -118,7 +118,7 @@ export function SantoDetalhePage() {
 
       <main className="max-w-5xl mx-auto px-4 py-8 md:py-10">
         {/* Header Content with Image and Title */}
-        <div className="mb-8 flex flex-col items-center gap-6 rounded-[1.75rem] bg-church-bg-secondary p-6 shadow-xl shadow-church-bg-darker/10 md:mb-10 md:flex-row md:items-start md:gap-8 md:p-10">
+        <div className="mb-8 flex flex-col items-center gap-6 rounded-[1.75rem] bg-church-bg-secondary ring-1 ring-church-border/50 p-6 shadow-xl shadow-church-bg-darker/10 md:mb-10 md:flex-row md:items-start md:gap-8 md:p-10">
           {/* Image - Smaller & Circular */}
           <div className="shrink-0">
             {santo.imagemUrl ? (
