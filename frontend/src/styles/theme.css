@@ -141,6 +141,13 @@
   
   --color-church-header: var(--church-header-bg);
 
+  /* Paleta litúrgica fixa (dourado e marrom profundo) */
+  --color-gold: #e5bd68;
+  --color-gold-soft: #f0cf83;
+  --color-gold-deep: #c99b43;
+  --color-ink: #24140d;
+  --color-ink-deep: #180c07;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

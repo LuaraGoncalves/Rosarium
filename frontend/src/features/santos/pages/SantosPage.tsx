@@ -68,7 +68,7 @@ export function SantosPage() {
             </h2>
             <div
               onClick={() => navigate(`/santos/${santoDoDia.id}`)}
-              className="group cursor-pointer overflow-hidden rounded-[1.75rem] bg-church-bg-secondary shadow-xl shadow-church-bg-darker/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-church-bg-darker/15"
+              className="group cursor-pointer overflow-hidden rounded-[1.75rem] bg-church-bg-secondary ring-1 ring-church-border/50 shadow-xl shadow-church-bg-darker/10 transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-church-bg-darker/15"
             >
               <div className="grid md:grid-cols-2">
                 <div className="h-56 md:h-auto overflow-hidden relative bg-church-bg-tertiary flex items-center justify-center">

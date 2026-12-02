@@ -168,7 +168,7 @@ export function OracoesPage() {
           onClick={() => setOracaoAberta(null)}
         >
           <div
-            className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-[1.75rem] bg-church-bg-secondary shadow-2xl shadow-black/25 animate-in zoom-in-95 duration-200"
+            className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-[1.75rem] bg-church-bg-secondary ring-1 ring-church-border/50 shadow-2xl shadow-black/25 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header do Modal */}

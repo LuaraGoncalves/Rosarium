@@ -44,7 +44,7 @@ const liturgicalTimes = [
     desc: 'Festas especiais do ano',
     cor: 'Variável',
     periodo: 'Datas próprias - ao longo do ano',
-    swatch: 'bg-[#c99b43]',
+    swatch: 'bg-gold-deep',
   },
 ];
 
@@ -71,8 +71,8 @@ export function LiturgiaPage() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,12,7,.08)_0%,rgba(25,12,7,.18)_35%,rgba(25,12,7,.9)_100%)]" />
             <div className="absolute inset-x-0 bottom-0 max-w-2xl p-6 md:p-9">
-              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#f0cf83]">
-                <span className="h-px w-8 bg-[#e5bd68]" aria-hidden="true" />
+              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold-soft">
+                <span className="h-px w-8 bg-gold" aria-hidden="true" />
                 Um ritmo para cada tempo
               </p>
               <h2

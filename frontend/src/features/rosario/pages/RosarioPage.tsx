@@ -134,7 +134,7 @@ export function RosarioPage() {
           </div>
         )}
 
-        <section className="mb-6 rounded-[1.75rem] bg-church-bg-secondary p-5 shadow-lg shadow-church-bg-darker/10 md:p-6">
+        <section className="mb-6 rounded-[1.75rem] bg-church-bg-secondary ring-1 ring-church-border/50 p-5 shadow-lg shadow-church-bg-darker/10 md:p-6">
           <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="font-serif text-3xl leading-tight text-church-accent">
@@ -204,7 +204,7 @@ export function RosarioPage() {
         </section>
 
         {selectedMystery && (
-          <section className="mb-6 rounded-[1.75rem] bg-church-bg-secondary p-5 shadow-lg shadow-church-bg-darker/10 md:p-6">
+          <section className="mb-6 rounded-[1.75rem] bg-church-bg-secondary ring-1 ring-church-border/50 p-5 shadow-lg shadow-church-bg-darker/10 md:p-6">
             <div className="mb-5 flex items-start gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-church-bg text-church-accent-hover shadow-sm">
                 <BookOpen className="h-5 w-5 stroke-[1.5]" aria-hidden="true" />
@@ -259,7 +259,7 @@ export function RosarioPage() {
           </section>
         )}
 
-        <section className="rounded-[1.75rem] bg-church-bg-secondary p-5 shadow-lg shadow-church-bg-darker/10 md:p-6">
+        <section className="rounded-[1.75rem] bg-church-bg-secondary ring-1 ring-church-border/50 p-5 shadow-lg shadow-church-bg-darker/10 md:p-6">
           <Accordion type="single" collapsible className="w-full text-church-text">
             <AccordionItem value="roteiro-completo" className="border-0">
               <AccordionTrigger className="hover:no-underline text-left">

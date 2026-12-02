@@ -60,14 +60,14 @@ export function AuthModalControl() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-md border border-white/30 bg-black/20 p-2 text-white shadow-sm backdrop-blur transition-colors hover:border-[#e5bd68] hover:bg-black/35 hover:text-[#f0cf83]"
+        className="relative flex min-h-11 min-w-11 items-center justify-center rounded-md border border-white/30 bg-black/20 p-2 text-white shadow-sm backdrop-blur transition-colors hover:border-gold hover:bg-black/35 hover:text-gold-soft"
         title={isAuthenticated ? `Conta de ${firstName}` : 'Entrar'}
         aria-label={isAuthenticated ? `Conta de ${firstName}` : 'Entrar'}
       >
         <UserCircle className="h-5 w-5" aria-hidden="true" />
         {isAuthenticated && (
           <span
-            className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border border-[#24140d] bg-[#c99b43] shadow-sm"
+            className="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border border-ink bg-gold-deep shadow-sm"
             aria-hidden="true"
           />
         )}
@@ -86,7 +86,7 @@ export function AuthModalControl() {
           <div className="overflow-hidden rounded-lg">
             <div className="border-b border-white/15 bg-[rgba(22,11,7,.72)] px-6 pb-5 pt-6">
               <DialogHeader>
-                <DialogTitle className="font-serif text-2xl text-[#f0cf83]">
+                <DialogTitle className="font-serif text-2xl text-gold-soft">
                   {isAuthenticated
                     ? `Paz e bem, ${firstName}`
                     : isRegister
@@ -110,7 +110,7 @@ export function AuthModalControl() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-black/15 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-[#e5bd68] hover:text-[#f0cf83] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68]"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-black/15 px-4 py-3 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   Sair da conta
@@ -132,7 +132,7 @@ export function AuthModalControl() {
                       required
                       value={name}
                       onChange={(event) => setName(event.target.value)}
-                      className="w-full rounded-lg border border-white/20 bg-black/20 px-4 py-3 text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#e5bd68] focus:ring-2 focus:ring-[#e5bd68]/20"
+                      className="w-full rounded-lg border border-white/20 bg-black/20 px-4 py-3 text-white outline-none transition-colors placeholder:text-white/40 focus:border-gold focus:ring-2 focus:ring-gold/20"
                       placeholder="Seu nome completo"
                     />
                   </div>
@@ -145,7 +145,7 @@ export function AuthModalControl() {
                     required
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="w-full rounded-lg border border-white/20 bg-black/20 px-4 py-3 text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#e5bd68] focus:ring-2 focus:ring-[#e5bd68]/20"
+                    className="w-full rounded-lg border border-white/20 bg-black/20 px-4 py-3 text-white outline-none transition-colors placeholder:text-white/40 focus:border-gold focus:ring-2 focus:ring-gold/20"
                     placeholder="seu@email.com"
                   />
                 </div>
@@ -159,13 +159,13 @@ export function AuthModalControl() {
                       minLength={isRegister ? 6 : undefined}
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
-                      className="w-full rounded-lg border border-white/20 bg-black/20 py-3 pl-4 pr-12 text-white outline-none transition-colors placeholder:text-white/40 focus:border-[#e5bd68] focus:ring-2 focus:ring-[#e5bd68]/20"
+                      className="w-full rounded-lg border border-white/20 bg-black/20 py-3 pl-4 pr-12 text-white outline-none transition-colors placeholder:text-white/40 focus:border-gold focus:ring-2 focus:ring-gold/20"
                       placeholder={isRegister ? 'Mínimo de 6 caracteres' : 'Sua senha'}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((current) => !current)}
-                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-white/55 transition-colors hover:bg-white/10 hover:text-[#f0cf83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e5bd68]"
+                      className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-white/55 transition-colors hover:bg-white/10 hover:text-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                       aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                       aria-pressed={showPassword}
                     >
@@ -181,7 +181,7 @@ export function AuthModalControl() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-lg bg-[#c99b43] px-4 py-3 text-sm font-semibold text-[#24140d] shadow-sm transition-colors hover:bg-[#e2bd6d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full rounded-lg bg-gold-deep px-4 py-3 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-[#e2bd6d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? 'Aguarde...' : isRegister ? 'Criar conta' : 'Entrar'}
                 </button>
@@ -193,7 +193,7 @@ export function AuthModalControl() {
                     setShowPassword(false);
                     resetFeedback();
                   }}
-                  className="w-full text-center text-sm font-medium text-[#f0cf83] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5bd68]"
+                  className="w-full text-center text-sm font-medium text-gold-soft transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {isRegister ? 'Já tenho uma conta' : 'Criar uma conta'}
                 </button>

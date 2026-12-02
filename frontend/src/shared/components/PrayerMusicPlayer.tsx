@@ -6,6 +6,23 @@ export function PrayerMusicPlayer() {
   const [isVolumeOpen, setIsVolumeOpen] = useState(false);
   const [volume, setVolume] = useState(0.28);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const volumeCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openVolume = () => {
+    if (volumeCloseTimerRef.current) {
+      clearTimeout(volumeCloseTimerRef.current);
+      volumeCloseTimerRef.current = null;
+    }
+
+    setIsVolumeOpen(true);
+  };
+
+  const scheduleVolumeClose = () => {
+    volumeCloseTimerRef.current = setTimeout(() => {
+      setIsVolumeOpen(false);
+      volumeCloseTimerRef.current = null;
+    }, 180);
+  };
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
@@ -44,13 +61,13 @@ export function PrayerMusicPlayer() {
       <audio ref={audioRef} src="/audio/miracles-of-fatima.mp3" loop preload="metadata" />
       <div
         className="relative flex items-center gap-2"
-        onMouseEnter={() => setIsVolumeOpen(true)}
-        onMouseLeave={() => setIsVolumeOpen(false)}
+        onMouseEnter={openVolume}
+        onMouseLeave={scheduleVolumeClose}
       >
         <button
           type="button"
           onClick={async () => {
-            setIsVolumeOpen(true);
+            openVolume();
             await toggleMusic();
           }}
           className="relative flex min-h-11 min-w-11 items-center justify-center overflow-hidden rounded-md border border-church-border bg-church-bg-secondary/95 p-2 text-church-text-muted shadow-sm backdrop-blur transition-colors hover:border-church-border-hover hover:text-church-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-church-accent"
@@ -84,9 +101,10 @@ export function PrayerMusicPlayer() {
         {isVolumeOpen && (
           <div
             id="prayer-music-volume"
-            className="absolute right-0 top-full mt-2 flex items-center gap-1 rounded-md border border-church-border bg-church-bg-secondary/95 px-2 py-1.5 shadow-lg backdrop-blur"
+            className="absolute right-0 top-full mt-1 flex items-center gap-1 rounded-md border border-church-border bg-church-bg-secondary/95 px-2 py-1.5 shadow-lg backdrop-blur"
             role="group"
             aria-label="Controle de volume"
+            onMouseEnter={openVolume}
           >
             <button
               type="button"
