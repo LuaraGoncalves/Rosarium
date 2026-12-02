@@ -25,7 +25,11 @@ describe('Cards do dia na página inicial', () => {
         data: { id: 9999, nome: 'Santa Cecília', diaFesta: '22 de novembro' },
       });
 
-    render(<MemoryRouter><ChurchHome /></MemoryRouter>);
+    render(
+      <MemoryRouter>
+        <ChurchHome />
+      </MemoryRouter>
+    );
 
     const liturgia = await screen.findByRole('link', { name: /O Senhor é meu pastor/ });
     expect(within(liturgia).getByText('Refrão do salmo · Sl 22')).toBeInTheDocument();
@@ -39,19 +43,37 @@ describe('Cards do dia na página inicial', () => {
   it('informa dados indisponíveis sem exibir uma frase ou um santo fixo', async () => {
     vi.mocked(api.get).mockResolvedValue({ data: null });
 
-    render(<MemoryRouter><ChurchHome /></MemoryRouter>);
+    render(
+      <MemoryRouter>
+        <ChurchHome />
+      </MemoryRouter>
+    );
 
-    expect(await screen.findByText('O refrão do salmo está indisponível no momento.')).toBeInTheDocument();
-    expect(await screen.findByText('O santo do dia está indisponível no momento.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('O refrão do salmo está indisponível no momento.')
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText('O santo do dia está indisponível no momento.')
+    ).toBeInTheDocument();
     expect(screen.queryByText('São José')).not.toBeInTheDocument();
   });
 
   it('indica carregamento enquanto as respostas estão pendentes', () => {
     vi.mocked(api.get).mockImplementation(() => new Promise(() => {}));
 
-    render(<MemoryRouter><ChurchHome /></MemoryRouter>);
+    render(
+      <MemoryRouter>
+        <ChurchHome />
+      </MemoryRouter>
+    );
 
-    expect(screen.getByRole('link', { name: /Carregando a liturgia/ })).toHaveAttribute('aria-busy', 'true');
-    expect(screen.getByRole('link', { name: /Carregando o santo/ })).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('link', { name: /Carregando a liturgia/ })).toHaveAttribute(
+      'aria-busy',
+      'true'
+    );
+    expect(screen.getByRole('link', { name: /Carregando o santo/ })).toHaveAttribute(
+      'aria-busy',
+      'true'
+    );
   });
 });

@@ -1,22 +1,60 @@
 import { Link } from 'react-router';
-import { Book, Cross, Heart, Clock, Users, Church, Sparkles, CalendarDays, ArrowUpRight } from 'lucide-react';
+import {
+  Book,
+  Cross,
+  Heart,
+  Clock,
+  Users,
+  Church,
+  Sparkles,
+  CalendarDays,
+  ArrowUpRight,
+} from 'lucide-react';
 import { PrayerMusicPlayer } from '../../../shared/components/PrayerMusicPlayer';
 import { useLiturgia } from '../../liturgia/hooks/useLiturgia';
 import { useSanto } from '../../santos/hooks/useSanto';
 
-
 const prayerPaths = [
-  { title: 'Santo Rosário', path: '/rosario', description: 'Medite os mistérios com Maria.', icon: Cross, image: 'https://images.unsplash.com/photo-1624147210060-4c159a6c70d9?w=240&fit=crop&auto=format' },
-  { title: 'Liturgia Diária', path: '/liturgia/hoje', description: 'Leia o Evangelho de hoje.', icon: Book, image: '/images/rosarium-church.jpg' },
-  { title: 'Novenas', path: '/novenas', description: 'Reze por uma intenção durante nove dias.', icon: Heart, image: 'https://images.unsplash.com/photo-1559536454-5a69386e8075?w=240&fit=crop&auto=format' },
+  {
+    title: 'Santo Rosário',
+    path: '/rosario',
+    description: 'Medite os mistérios com Maria.',
+    icon: Cross,
+    image:
+      'https://images.unsplash.com/photo-1624147210060-4c159a6c70d9?w=240&fit=crop&auto=format',
+  },
+  {
+    title: 'Liturgia Diária',
+    path: '/liturgia/hoje',
+    description: 'Leia o Evangelho de hoje.',
+    icon: Book,
+    image: '/images/rosarium-church.jpg',
+  },
+  {
+    title: 'Novenas',
+    path: '/novenas',
+    description: 'Reze por uma intenção durante nove dias.',
+    icon: Heart,
+    image: 'https://images.unsplash.com/photo-1559536454-5a69386e8075?w=240&fit=crop&auto=format',
+  },
 ];
 
 const resources = [
   { title: 'Orações', description: 'Orações tradicionais da Igreja', path: '/oracoes', icon: Book },
   { title: 'Breviário', description: 'Liturgia das Horas', path: '/breviario', icon: Clock },
-  { title: 'Calendário e festas litúrgicas', description: 'Tempos e solenidades do ano', path: '/liturgia', icon: Church },
+  {
+    title: 'Calendário e festas litúrgicas',
+    description: 'Tempos e solenidades do ano',
+    path: '/liturgia',
+    icon: Church,
+  },
   { title: 'Santos', description: 'Vidas que inspiram a fé', path: '/santos', icon: Users },
-  { title: 'Curiosidades', description: 'Histórias e tradições católicas', path: '/curiosidades', icon: Sparkles },
+  {
+    title: 'Curiosidades',
+    description: 'Histórias e tradições católicas',
+    path: '/curiosidades',
+    icon: Sparkles,
+  },
 ];
 
 const weekdayMystery = [
@@ -118,12 +156,27 @@ export function ChurchHome() {
           </div>
         </section>
 
-        <nav aria-label="Caminhos de oração" className="relative mx-auto -mt-8 grid max-w-6xl gap-3 px-4 sm:grid-cols-3 sm:px-6">
+        <nav
+          aria-label="Caminhos de oração"
+          className="relative mx-auto -mt-8 grid max-w-6xl gap-3 px-4 sm:grid-cols-3 sm:px-6"
+        >
           {prayerPaths.map(({ title, path, description, image, icon: Icon }) => (
-            <Link key={path} to={path} className="prayer-path group flex items-center gap-4 rounded-xl p-4 sm:flex-col sm:gap-3 sm:px-5 sm:py-7 sm:text-center">
+            <Link
+              key={path}
+              to={path}
+              className="prayer-path group flex items-center gap-4 rounded-xl p-4 sm:flex-col sm:gap-3 sm:px-5 sm:py-7 sm:text-center"
+            >
               <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border border-current ring-4 ring-[color:var(--home-gold)]/30 sm:size-20">
                 <Icon aria-hidden="true" className="size-6" />
-                <img src={image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" onError={(event) => { event.currentTarget.hidden = true; }} />
+                <img
+                  src={image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover"
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                  }}
+                />
               </span>
               <span className="min-w-0">
                 <span className="block font-liturgical text-lg font-semibold">{title}</span>
@@ -157,7 +210,10 @@ export function ChurchHome() {
                   <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--home-gold)]">
                     Liturgia diária
                   </span>
-                  <ArrowUpRight className="home-arrow h-5 w-5 shrink-0 text-[color:var(--home-gold)]" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="home-arrow h-5 w-5 shrink-0 text-[color:var(--home-gold)]"
+                    aria-hidden="true"
+                  />
                 </span>
                 {liturgiaLoading ? (
                   <>
@@ -166,12 +222,15 @@ export function ChurchHome() {
                   </>
                 ) : (
                   <span className="mt-2 block font-serif text-2xl italic leading-relaxed text-current">
-                    {liturgiaError || !refrao ? 'O refrão do salmo está indisponível no momento.' : `“${refrao}”`}
+                    {liturgiaError || !refrao
+                      ? 'O refrão do salmo está indisponível no momento.'
+                      : `“${refrao}”`}
                   </span>
                 )}
                 {!liturgiaLoading && !liturgiaError && refrao && (
                   <span className="mt-2 block text-sm leading-relaxed opacity-80">
-                    Refrão do salmo{liturgia?.salmo?.referencia ? ` · ${liturgia.salmo.referencia}` : ''}
+                    Refrão do salmo
+                    {liturgia?.salmo?.referencia ? ` · ${liturgia.salmo.referencia}` : ''}
                   </span>
                 )}
                 <span className="mt-auto pt-4 text-sm font-semibold text-[color:var(--home-gold)] group-hover:underline">
@@ -188,7 +247,10 @@ export function ChurchHome() {
                   <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--home-gold)]">
                     Santo do dia
                   </span>
-                  <ArrowUpRight className="home-arrow h-5 w-5 shrink-0 text-[color:var(--home-gold)]" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="home-arrow h-5 w-5 shrink-0 text-[color:var(--home-gold)]"
+                    aria-hidden="true"
+                  />
                 </span>
                 {santoLoading ? (
                   <>
@@ -197,7 +259,9 @@ export function ChurchHome() {
                   </>
                 ) : (
                   <span className="mt-2 block font-liturgical text-xl text-current">
-                    {santoError || !nomeSanto ? 'O santo do dia está indisponível no momento.' : nomeSanto}
+                    {santoError || !nomeSanto
+                      ? 'O santo do dia está indisponível no momento.'
+                      : nomeSanto}
                   </span>
                 )}
                 {!santoLoading && !santoError && nomeSanto && santoDoDia?.diaFesta && (
@@ -211,7 +275,11 @@ export function ChurchHome() {
               </Link>
             </div>
 
-            <div aria-label="Som para oração" role="region" className="home-sound mt-4 flex items-center gap-4 rounded-xl px-5 py-4">
+            <div
+              aria-label="Som para oração"
+              role="region"
+              className="home-sound mt-4 flex items-center gap-4 rounded-xl px-5 py-4"
+            >
               <PrayerMusicPlayer />
               <div>
                 <p className="mb-0.5 text-base font-semibold text-current">Som para oração</p>
@@ -223,16 +291,16 @@ export function ChurchHome() {
           </div>
         </section>
 
-        <section
-          aria-labelledby="explore-heading"
-          className="home-explore relative py-14 sm:py-20"
-        >
+        <section aria-labelledby="explore-heading" className="home-explore relative py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-8 max-w-2xl">
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] opacity-70">
                 Para aprofundar
               </p>
-              <h2 id="explore-heading" className="font-liturgical text-2xl text-current md:text-3xl">
+              <h2
+                id="explore-heading"
+                className="font-liturgical text-2xl text-current md:text-3xl"
+              >
                 Explore o Rosarium
               </h2>
             </div>
@@ -258,7 +326,10 @@ export function ChurchHome() {
           </div>
         </section>
 
-        <section aria-label="Citação" className="relative overflow-hidden bg-[rgba(20,10,6,.45)] py-16 sm:py-24">
+        <section
+          aria-label="Citação"
+          className="relative overflow-hidden bg-[rgba(20,10,6,.45)] py-16 sm:py-24"
+        >
           <figure className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
             <div className="rosarium-ornament mx-auto mb-6 max-w-xs" aria-hidden="true">
               <Cross className="h-5 w-5 opacity-90" />
@@ -279,7 +350,9 @@ export function ChurchHome() {
             <Cross className="h-4 w-4 stroke-[1.5]" />
           </div>
           <p className="font-serif text-base italic text-white/85">“Orai sem cessar”</p>
-          <p className="text-xs tracking-[0.18em] text-white/60">© {today.getFullYear()} ROSARIUM</p>
+          <p className="text-xs tracking-[0.18em] text-white/60">
+            © {today.getFullYear()} ROSARIUM
+          </p>
         </div>
       </footer>
     </div>

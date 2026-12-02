@@ -52,7 +52,8 @@ export function SiteSettingsControl() {
           id="site-settings-panel"
           role="dialog"
           aria-label="Configurações"
-          className="absolute right-0 top-14 z-[70] w-64 origin-top-right animate-in fade-in zoom-in-95 slide-in-from-top-1 rounded-xl border border-white/20 bg-[rgba(36,20,13,.96)] p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-xl">
+          className="absolute right-0 top-14 z-[70] w-64 origin-top-right animate-in fade-in zoom-in-95 slide-in-from-top-1 rounded-xl border border-white/20 bg-[rgba(36,20,13,.96)] p-4 text-white shadow-2xl shadow-black/40 backdrop-blur-xl"
+        >
           <div className="mb-3 border-b border-white/15 pb-3">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">
               Preferências

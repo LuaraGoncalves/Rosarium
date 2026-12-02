@@ -107,7 +107,9 @@ export function FeatureIntroCard({
                 {title}
               </h2>
             )}
-            <div className={`${compact ? 'space-y-3' : 'space-y-4'} leading-relaxed text-church-text-secondary`}>
+            <div
+              className={`${compact ? 'space-y-3' : 'space-y-4'} leading-relaxed text-church-text-secondary`}
+            >
               {children}
             </div>
           </div>

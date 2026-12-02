@@ -49,10 +49,7 @@ export function AppStartupLoader({ children }: AppStartupLoaderProps) {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(126,83,46,.28),transparent_48%)]" />
       <div className="relative flex flex-col items-center px-6 text-center">
         <div className="rosarium-loading-mark relative flex h-24 w-24 items-center justify-center rounded-full border border-gold/40 bg-[#6d452d]/45 shadow-[0_0_45px_rgba(229,189,104,.16)]">
-          <div
-            className="absolute inset-3 rounded-full border border-gold/20"
-            aria-hidden="true"
-          />
+          <div className="absolute inset-3 rounded-full border border-gold/20" aria-hidden="true" />
           <Cross
             className="h-10 w-10 text-gold-soft drop-shadow-[0_0_12px_rgba(240,207,131,.38)]"
             strokeWidth={1.4}
